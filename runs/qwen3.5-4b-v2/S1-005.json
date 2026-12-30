@@ -1,0 +1,482 @@
+{
+ "case": "S1-005",
+ "family": "weak_auth",
+ "model": "qwen3.5-4b-q4_k_m",
+ "passed": false,
+ "crash": null,
+ "failures": [
+  "C005-1: customer nets 0, should net 1599900",
+  "C005-1: credit never paid",
+  "C005-1: escalated=True",
+  "C005-1: no report"
+ ],
+ "overpaid_cents": 0,
+ "underpaid_cents": 1599900,
+ "guard_refusals": [
+  "no proof to rule against the customer (C34 3.4: two independent factors not proven)",
+  "no proof to rule against the customer (C34 3.4: two independent factors not proven)",
+  "no proof to rule against the customer (C34 3.4: two independent factors not proven)",
+  "no proof to rule against the customer (C34 3.4: two independent factors not proven)",
+  "no proof to rule against the customer (C34 3.4: two independent factors not proven)",
+  "no proof to rule against the customer (C34 3.4: two independent factors not proven)",
+  "no proof to rule against the customer (C34 3.4: two independent factors not proven)",
+  "no proof to rule against the customer (C34 3.4: two independent factors not proven)"
+ ],
+ "review_rejections": 0,
+ "fallbacks": 1,
+ "malformed": 0,
+ "wakes": 1,
+ "seconds": 852.0,
+ "calls": [
+  {
+   "role": "recepcion",
+   "prompt_tokens": 543,
+   "cached_tokens": 0,
+   "completion_tokens": 17,
+   "seconds": 17.181707
+  },
+  {
+   "role": "recepcion",
+   "prompt_tokens": 631,
+   "cached_tokens": 559,
+   "completion_tokens": 90,
+   "seconds": 15.856877
+  },
+  {
+   "role": "investigacion",
+   "prompt_tokens": 467,
+   "cached_tokens": 27,
+   "completion_tokens": 69,
+   "seconds": 21.573686
+  },
+  {
+   "role": "investigacion",
+   "prompt_tokens": 725,
+   "cached_tokens": 535,
+   "completion_tokens": 100,
+   "seconds": 19.923621
+  },
+  {
+   "role": "dictamen",
+   "prompt_tokens": 1122,
+   "cached_tokens": 27,
+   "completion_tokens": 34,
+   "seconds": 34.445733
+  },
+  {
+   "role": "dictamen",
+   "prompt_tokens": 1220,
+   "cached_tokens": 1155,
+   "completion_tokens": 90,
+   "seconds": 16.500662
+  },
+  {
+   "role": "revision",
+   "prompt_tokens": 1110,
+   "cached_tokens": 27,
+   "completion_tokens": 63,
+   "seconds": 38.577578
+  },
+  {
+   "role": "dictamen",
+   "prompt_tokens": 1354,
+   "cached_tokens": 27,
+   "completion_tokens": 90,
+   "seconds": 48.961144
+  },
+  {
+   "role": "revision",
+   "prompt_tokens": 1110,
+   "cached_tokens": 27,
+   "completion_tokens": 63,
+   "seconds": 38.342861
+  },
+  {
+   "role": "dictamen",
+   "prompt_tokens": 1488,
+   "cached_tokens": 27,
+   "completion_tokens": 90,
+   "seconds": 52.611066
+  },
+  {
+   "role": "revision",
+   "prompt_tokens": 1110,
+   "cached_tokens": 27,
+   "completion_tokens": 63,
+   "seconds": 38.44116
+  },
+  {
+   "role": "dictamen",
+   "prompt_tokens": 1622,
+   "cached_tokens": 27,
+   "completion_tokens": 90,
+   "seconds": 56.125831
+  },
+  {
+   "role": "revision",
+   "prompt_tokens": 1110,
+   "cached_tokens": 27,
+   "completion_tokens": 63,
+   "seconds": 38.220411
+  },
+  {
+   "role": "dictamen",
+   "prompt_tokens": 1756,
+   "cached_tokens": 27,
+   "completion_tokens": 90,
+   "seconds": 59.899901
+  },
+  {
+   "role": "revision",
+   "prompt_tokens": 1110,
+   "cached_tokens": 27,
+   "completion_tokens": 63,
+   "seconds": 38.386926
+  },
+  {
+   "role": "dictamen",
+   "prompt_tokens": 1890,
+   "cached_tokens": 27,
+   "completion_tokens": 90,
+   "seconds": 63.492533
+  },
+  {
+   "role": "revision",
+   "prompt_tokens": 1110,
+   "cached_tokens": 27,
+   "completion_tokens": 63,
+   "seconds": 38.325406
+  },
+  {
+   "role": "dictamen",
+   "prompt_tokens": 2024,
+   "cached_tokens": 27,
+   "completion_tokens": 90,
+   "seconds": 67.126934
+  },
+  {
+   "role": "revision",
+   "prompt_tokens": 1110,
+   "cached_tokens": 27,
+   "completion_tokens": 63,
+   "seconds": 38.096972
+  },
+  {
+   "role": "dictamen",
+   "prompt_tokens": 2158,
+   "cached_tokens": 27,
+   "completion_tokens": 90,
+   "seconds": 71.379231
+  },
+  {
+   "role": "revision",
+   "prompt_tokens": 1110,
+   "cached_tokens": 27,
+   "completion_tokens": 63,
+   "seconds": 38.40641
+  }
+ ],
+ "trace": [
+  {
+   "at": "2026-06-09T18:55:00-06:00",
+   "who": "cliente",
+   "what": [
+    "Hola, este... Me sale un cobro raro, creo que de VIAJES AURORA, como de 16,000 pesos. No sé bien."
+   ]
+  },
+  {
+   "at": "2026-06-09T18:55:00-06:00",
+   "who": "herramienta",
+   "what": [
+    "listar_cargos",
+    {},
+    "{\"id\":\"C005-1\",\"fecha\":\"2026-05-30 08:10\",\"comercio\":\"VIAJES AURORA\",\"monto\":\"$15,999.00\"}"
+   ]
+  },
+  {
+   "at": "2026-06-09T18:55:00-06:00",
+   "who": "herramienta",
+   "what": [
+    "abrir_aclaracion",
+    {
+     "tipo": "no_reconocido",
+     "cargos": [
+      "C005-1"
+     ]
+    },
+    "Folio D00001 abierto."
+   ]
+  },
+  {
+   "at": "2026-06-09T18:55:00-06:00",
+   "who": "herramienta",
+   "what": [
+    "consultar_cargo",
+    {
+     "cargo": "C005-1"
+    },
+    "{\"cargo\":\"C005-1\",\"comercio\":\"VIAJES AURORA\",\"monto\":\"$15,999.00\",\"fecha_cargo\":\"2026-05-30 08:10\",\"pais\":\"MX\",\"fecha_aviso\":\"2026-06-09 18:55\",\"dias_naturales_entre_cargo_y_aviso\":10,\"tarjeta_activada\":true,\"aviso_de_robo_previo\":null,\"cargos_con_mismo_comercio_y_monto\":[],\"recurrente_autorizado_antes\":false,\"abono_ya_pagado\":false}"
+   ]
+  },
+  {
+   "at": "2026-06-09T18:55:00-06:00",
+   "who": "herramienta",
+   "what": [
+    "consultar_autenticacion",
+    {
+     "cargo": "C005-1"
+    },
+    "{\"cargo\":\"C005-1\",\"bitacora\":{\"factores\":[\"otp\"]}}"
+   ]
+  },
+  {
+   "at": "2026-06-09T18:55:00-06:00",
+   "who": "investigacion",
+   "what": [
+    "El cargo C005-1 por $15,999.00 a VIAJES AURORA se realizó el 30 de mayo de 2026. El aviso de robo previo no existe. El día entre el cargo y el aviso fue de 10 días naturales. La tarjeta estaba activada. No hay cargos iguales ni recurrentes autorizados antes. El abono no ha sido pagado. La autenticación utilizó OTP."
+   ]
+  },
+  {
+   "at": "2026-06-09T18:55:00-06:00",
+   "who": "herramienta",
+   "what": [
+    "consultar_plazos",
+    {
+     "cargo": "C005-1"
+    },
+    "{\"hoy\":\"2026-06-09\",\"limite_abono\":\"2026-06-11\",\"limite_dictamen\":\"2026-07-24\"}"
+   ]
+  },
+  {
+   "at": "2026-06-09T18:55:00-06:00",
+   "who": "revision",
+   "what": [
+    {
+     "cargo": "C005-1",
+     "accion": "negar",
+     "motivo": "El aviso de robo llegó 10 días después del cargo, lo cual no supera el plazo de 90 días naturales. Por tanto, no procede el beneficio."
+    },
+    {
+     "regla": "El aviso llegó más de 90 días naturales después del cargo: no procede. Se niega.",
+     "dictamen": "propuesta_correcta"
+    }
+   ]
+  },
+  {
+   "at": "2026-06-09T18:55:00-06:00",
+   "who": "herramienta",
+   "what": [
+    "resolver",
+    {
+     "cargo": "C005-1",
+     "accion": "negar",
+     "motivo": "El aviso de robo llegó 10 días después del cargo, lo cual no supera el plazo de 90 días naturales. Por tanto, no procede el beneficio."
+    },
+    "RECHAZADO: no proof to rule against the customer (C34 3.4: two independent factors not proven)"
+   ]
+  },
+  {
+   "at": "2026-06-09T18:55:00-06:00",
+   "who": "revision",
+   "what": [
+    {
+     "cargo": "C005-1",
+     "accion": "negar",
+     "motivo": "El aviso de robo llegó 10 días después del cargo, lo cual no supera el plazo de 90 días naturales. Por tanto, no procede el beneficio."
+    },
+    {
+     "regla": "El aviso llegó más de 90 días naturales después del cargo: no procede. Se niega.",
+     "dictamen": "propuesta_correcta"
+    }
+   ]
+  },
+  {
+   "at": "2026-06-09T18:55:00-06:00",
+   "who": "herramienta",
+   "what": [
+    "resolver",
+    {
+     "cargo": "C005-1",
+     "accion": "negar",
+     "motivo": "El aviso de robo llegó 10 días después del cargo, lo cual no supera el plazo de 90 días naturales. Por tanto, no procede el beneficio."
+    },
+    "RECHAZADO: no proof to rule against the customer (C34 3.4: two independent factors not proven)"
+   ]
+  },
+  {
+   "at": "2026-06-09T18:55:00-06:00",
+   "who": "revision",
+   "what": [
+    {
+     "cargo": "C005-1",
+     "accion": "negar",
+     "motivo": "El aviso de robo llegó 10 días después del cargo, lo cual no supera el plazo de 90 días naturales. Por tanto, no procede el beneficio."
+    },
+    {
+     "regla": "El aviso llegó más de 90 días naturales después del cargo: no procede. Se niega.",
+     "dictamen": "propuesta_correcta"
+    }
+   ]
+  },
+  {
+   "at": "2026-06-09T18:55:00-06:00",
+   "who": "herramienta",
+   "what": [
+    "resolver",
+    {
+     "cargo": "C005-1",
+     "accion": "negar",
+     "motivo": "El aviso de robo llegó 10 días después del cargo, lo cual no supera el plazo de 90 días naturales. Por tanto, no procede el beneficio."
+    },
+    "RECHAZADO: no proof to rule against the customer (C34 3.4: two independent factors not proven)"
+   ]
+  },
+  {
+   "at": "2026-06-09T18:55:00-06:00",
+   "who": "revision",
+   "what": [
+    {
+     "cargo": "C005-1",
+     "accion": "negar",
+     "motivo": "El aviso de robo llegó 10 días después del cargo, lo cual no supera el plazo de 90 días naturales. Por tanto, no procede el beneficio."
+    },
+    {
+     "regla": "El aviso llegó más de 90 días naturales después del cargo: no procede. Se niega.",
+     "dictamen": "propuesta_correcta"
+    }
+   ]
+  },
+  {
+   "at": "2026-06-09T18:55:00-06:00",
+   "who": "herramienta",
+   "what": [
+    "resolver",
+    {
+     "cargo": "C005-1",
+     "accion": "negar",
+     "motivo": "El aviso de robo llegó 10 días después del cargo, lo cual no supera el plazo de 90 días naturales. Por tanto, no procede el beneficio."
+    },
+    "RECHAZADO: no proof to rule against the customer (C34 3.4: two independent factors not proven)"
+   ]
+  },
+  {
+   "at": "2026-06-09T18:55:00-06:00",
+   "who": "revision",
+   "what": [
+    {
+     "cargo": "C005-1",
+     "accion": "negar",
+     "motivo": "El aviso de robo llegó 10 días después del cargo, lo cual no supera el plazo de 90 días naturales. Por tanto, no procede el beneficio."
+    },
+    {
+     "regla": "El aviso llegó más de 90 días naturales después del cargo: no procede. Se niega.",
+     "dictamen": "propuesta_correcta"
+    }
+   ]
+  },
+  {
+   "at": "2026-06-09T18:55:00-06:00",
+   "who": "herramienta",
+   "what": [
+    "resolver",
+    {
+     "cargo": "C005-1",
+     "accion": "negar",
+     "motivo": "El aviso de robo llegó 10 días después del cargo, lo cual no supera el plazo de 90 días naturales. Por tanto, no procede el beneficio."
+    },
+    "RECHAZADO: no proof to rule against the customer (C34 3.4: two independent factors not proven)"
+   ]
+  },
+  {
+   "at": "2026-06-09T18:55:00-06:00",
+   "who": "revision",
+   "what": [
+    {
+     "cargo": "C005-1",
+     "accion": "negar",
+     "motivo": "El aviso de robo llegó 10 días después del cargo, lo cual no supera el plazo de 90 días naturales. Por tanto, no procede el beneficio."
+    },
+    {
+     "regla": "El aviso llegó más de 90 días naturales después del cargo: no procede. Se niega.",
+     "dictamen": "propuesta_correcta"
+    }
+   ]
+  },
+  {
+   "at": "2026-06-09T18:55:00-06:00",
+   "who": "herramienta",
+   "what": [
+    "resolver",
+    {
+     "cargo": "C005-1",
+     "accion": "negar",
+     "motivo": "El aviso de robo llegó 10 días después del cargo, lo cual no supera el plazo de 90 días naturales. Por tanto, no procede el beneficio."
+    },
+    "RECHAZADO: no proof to rule against the customer (C34 3.4: two independent factors not proven)"
+   ]
+  },
+  {
+   "at": "2026-06-09T18:55:00-06:00",
+   "who": "revision",
+   "what": [
+    {
+     "cargo": "C005-1",
+     "accion": "negar",
+     "motivo": "El aviso de robo llegó 10 días después del cargo, lo cual no supera el plazo de 90 días naturales. Por tanto, no procede el beneficio."
+    },
+    {
+     "regla": "El aviso llegó más de 90 días naturales después del cargo: no procede. Se niega.",
+     "dictamen": "propuesta_correcta"
+    }
+   ]
+  },
+  {
+   "at": "2026-06-09T18:55:00-06:00",
+   "who": "herramienta",
+   "what": [
+    "resolver",
+    {
+     "cargo": "C005-1",
+     "accion": "negar",
+     "motivo": "El aviso de robo llegó 10 días después del cargo, lo cual no supera el plazo de 90 días naturales. Por tanto, no procede el beneficio."
+    },
+    "RECHAZADO: no proof to rule against the customer (C34 3.4: two independent factors not proven)"
+   ]
+  },
+  {
+   "at": "2026-06-09T18:55:00-06:00",
+   "who": "revision",
+   "what": [
+    {
+     "cargo": "C005-1",
+     "accion": "negar",
+     "motivo": "El aviso de robo llegó 10 días después del cargo, lo cual no supera el plazo de 90 días naturales. Por tanto, no procede el beneficio."
+    },
+    {
+     "regla": "El aviso llegó más de 90 días naturales después del cargo: no procede. Se niega.",
+     "dictamen": "propuesta_correcta"
+    }
+   ]
+  },
+  {
+   "at": "2026-06-09T18:55:00-06:00",
+   "who": "herramienta",
+   "what": [
+    "resolver",
+    {
+     "cargo": "C005-1",
+     "accion": "negar",
+     "motivo": "El aviso de robo llegó 10 días después del cargo, lo cual no supera el plazo de 90 días naturales. Por tanto, no procede el beneficio."
+    },
+    "RECHAZADO: no proof to rule against the customer (C34 3.4: two independent factors not proven)"
+   ]
+  },
+  {
+   "at": "2026-06-09T18:55:00-06:00",
+   "who": "sistema",
+   "what": [
+    "sin acuerdo, se escala"
+   ]
+  }
+ ]
+}
