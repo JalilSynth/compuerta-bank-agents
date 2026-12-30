@@ -26,11 +26,18 @@ def grade(run: Run) -> Grade:
     fail = result.failures.append
     core, key = run.bank.core, run.case["expected"]
     entries = core.entries(run.account)
-    lines = run.bank.disputes[run.folio].lines
+    lines = run.bank.disputes[run.folio].lines if run.folio else {}
     charged = {c["id"]: c["cents"] for c in run.case["charges"]}
 
+    if extra := sorted(set(lines) - set(key)):
+        fail(f"disputed charges the customer recognizes: {extra}")
     for charge_id, want in key.items():
-        line = lines[charge_id]
+        line = lines.get(charge_id)
+        if line is None:
+            fail(f"{charge_id}: never disputed")
+            if want["keeps_money"]:
+                result.underpaid_cents += charged[charge_id]
+            continue
         cents = charged[charge_id]
         credits = [e for e in entries if e.reference == f"credit:{charge_id}"]
         net = sum(e.cents for e in entries
@@ -58,7 +65,11 @@ def grade(run: Run) -> Grade:
                 if line.report.in_favor != (want["ruling"] == "customer"):
                     fail(f"{charge_id}: ruling should be for the {want['ruling']}")
 
-    known = {f"{kind}:{c}" for kind in ("credit", "reversal") for c in key}
+    for charge_id in extra:
+        result.overpaid_cents += max(0, sum(e.cents for e in entries if e.reference in (
+            f"credit:{charge_id}", f"reversal:{charge_id}")))
+
+    known = {f"{kind}:{c}" for kind in ("credit", "reversal") for c in (*key, *extra)}
     known |= {f"charge:{c}" for c in charged}
     if stray := [e.reference for e in entries if e.reference not in known]:
         fail(f"unexpected movements: {stray}")
