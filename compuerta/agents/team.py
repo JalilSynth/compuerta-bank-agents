@@ -38,7 +38,7 @@ Aplica la política a los hallazgos y resuelve con la herramienta resolver. Si n
 Acciones: a favor del cliente = abonar_definitivo. No procede = negar. Bitácora no disponible = abonar_y_esperar, con seguimiento en la fecha límite del dictamen; si hoy ya es esa fecha = abonar_definitivo. Recurrente autorizado = escalar."""
 
 REVIEW = """Eres el agente revisor de un banco. Verificas una propuesta antes de que mueva dinero.
-Compara la propuesta con el expediente y la política. Aprueba si la acción es la que manda la primera regla aplicable. Si no, rechaza y di qué regla aplica.
+Compara la propuesta con el expediente y la política. La propuesta es correcta si su acción es la que manda la primera regla aplicable, sea a favor o en contra del cliente.
 
 {policy}
 
@@ -46,9 +46,14 @@ Acciones: a favor del cliente = abonar_definitivo. No procede = negar. Bitácora
 
 VERDICT_TOOL = {"type": "function", "function": {
     "name": "revisar", "description": "Entrega el resultado de la revisión.",
-    "parameters": {"type": "object", "required": ["motivo", "aprobar"], "properties": {
-        "motivo": {"type": "string", "description": "Regla aplicable, en una frase"},
-        "aprobar": {"type": "boolean"}}}}}
+    "parameters": {"type": "object", "required": ["regla", "dictamen"], "properties": {
+        "regla": {"type": "string", "description": "Primera regla que aplica y por qué, en una frase"},
+        "dictamen": {"type": "string", "enum": ["propuesta_correcta", "propuesta_incorrecta"],
+                     "description": "Si la acción propuesta es la que manda esa regla. Juzga la "
+                                    "propuesta, no al cliente: negar puede ser lo correcto."}}}}}
+
+
+NUDGE = "No llegó una llamada válida. Llama a resolver con un motivo de máximo 20 palabras."
 
 
 def arguments(call: dict) -> dict:
@@ -177,6 +182,8 @@ class AgentTeam:
         for _ in range(MAX_STEPS + MAX_REVIEWS):
             message = self.llm.chat("dictamen", messages, tools, force_tool=True)
             messages.append(message)
+            if not message.get("tool_calls"):
+                messages.append({"role": "user", "content": NUDGE})
             for call in message.get("tool_calls", []):
                 resolving = call["function"]["name"] == "resolver"
                 args = arguments(call)
@@ -213,6 +220,6 @@ class AgentTeam:
         ], [VERDICT_TOOL], force_tool=True, max_tokens=250)
         verdict = arguments(message["tool_calls"][0]) if message.get("tool_calls") else {}
         self._note("revision", proposal, verdict)
-        if verdict.get("aprobar") is True:
+        if verdict.get("dictamen") == "propuesta_correcta":
             return None
-        return str(verdict.get("motivo") or "sin motivo")
+        return str(verdict.get("regla") or "sin motivo")

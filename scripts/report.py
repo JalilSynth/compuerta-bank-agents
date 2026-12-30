@@ -29,6 +29,7 @@ def main(folder: str) -> None:
     print("guard refusals", sum(len(r["guard_refusals"]) for r in rows),
           " review rejections", sum(r["review_rejections"] for r in rows),
           " escalated without agreement", sum(r["fallbacks"] for r in rows),
+          " unreadable calls", sum(r.get("malformed", 0) for r in rows),
           " crashes", sum(bool(r["crash"]) for r in rows))
     calls = [c for r in rows for c in r["calls"]]
     prompt, out = sum(c["prompt_tokens"] for c in calls), sum(c["completion_tokens"] for c in calls)

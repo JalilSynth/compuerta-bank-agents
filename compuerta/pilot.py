@@ -47,7 +47,7 @@ def main() -> None:
             "overpaid_cents": result.overpaid_cents if result else 0,
             "underpaid_cents": result.underpaid_cents if result else 0,
             "guard_refusals": team.refusals, "review_rejections": team.rejections,
-            "fallbacks": team.fallbacks, "wakes": wakes, "seconds": round(time.time() - started, 1),
+            "fallbacks": team.fallbacks, "malformed": llm.malformed, "wakes": wakes, "seconds": round(time.time() - started, 1),
             "calls": llm.ledger(), "trace": team.trace,
         }
         path = out / f"{case['id']}.json"

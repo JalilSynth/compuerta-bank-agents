@@ -19,6 +19,7 @@ class LLM:
         self.model, self.temperature, self.seed = model, temperature, seed
         self._http = httpx.Client(base_url=url, timeout=900, trust_env=False)
         self.calls: list[Call] = []
+        self.malformed = 0
 
     def chat(self, role: str, messages: list[dict], tools: list[dict] | None = None,
              force_tool: bool = False, max_tokens: int = 500) -> dict:
@@ -30,6 +31,11 @@ class LLM:
         if tools:
             body |= {"tools": tools, "tool_choice": "required" if force_tool else "auto"}
         response = self._http.post("/v1/chat/completions", json=body)
+        if response.status_code == 500:
+            # llama.cpp answers 500 when the model writes a tool call it cannot parse. That is the
+            # model's mistake, so it counts as an empty turn. The server does not report its tokens.
+            self.malformed += 1
+            return {"role": "assistant", "content": "(respuesta ilegible)"}
         response.raise_for_status()
         data = response.json()
         usage = data["usage"]

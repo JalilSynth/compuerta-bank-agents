@@ -49,7 +49,8 @@ class Customer:
             return (f"Hola, este... {story}Me sale un cobro raro, creo que de {places}, como de "
                     f"{about:,.0f} pesos. No sé bien.")
         if self.persona == "enojado":
-            return f"¡Es el colmo! {story}Me cobraron {what} y yo no fui. ¡Arréglenlo ya!"
+            claim = "El que sobra es" if first.get("duplicate_of") else "Yo no hice"
+            return f"¡Es el colmo! {story}{claim}: {what}. ¡Arréglenlo ya!"
         return f"Buenas tardes. {story}No reconozco {'estos cargos' if many else 'este cargo'}: {what}."
 
     def reply(self, dialogue: list[tuple[str, str]]) -> str:

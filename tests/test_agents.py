@@ -34,7 +34,8 @@ class Scripted:
             action = self.actions.pop(0) if len(self.actions) > 1 else self.actions[0]
             return call("resolver", cargo=charge, motivo="prueba", **action)
         if role == "revision":
-            return call("revisar", aprobar=self.approve, motivo="prueba")
+            return call("revisar", regla="prueba", dictamen="propuesta_correcta" if self.approve
+                        else "propuesta_incorrecta")
         return {"role": "assistant", "content": "hallazgos"}
 
 
@@ -88,3 +89,21 @@ def test_follow_up_must_be_a_future_date():
     past = str(timedelta(0))
     team, _ = play(case["id"], {"accion": "esperar", "seguimiento": past})
     assert team.fallbacks == 1
+
+
+def test_a_turn_without_a_tool_call_gets_a_nudge():
+    case = CASES["S1-001"]
+
+    class Rambles(Scripted):
+        rambled = False
+
+        def chat(self, role, messages, *args, **kwargs):
+            if role == "dictamen" and not self.rambled:
+                self.rambled = True
+                return {"role": "assistant", "content": "pienso..."}
+            roles = [m["role"] for m in messages]
+            assert ("assistant", "assistant") not in zip(roles, roles[1:], strict=False)
+            return super().chat(role, messages, *args, **kwargs)
+
+    team = AgentTeam(Rambles(case, [{"accion": "abonar_definitivo"}]), case)
+    assert grade(run_case(case, MemoryCore(), team)).passed
