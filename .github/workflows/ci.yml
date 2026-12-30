@@ -1,0 +1,39 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e '.[dev]'
+      - run: ruff check .
+      - run: pytest -q -m "not fineract"
+      - name: Case file matches its generator
+        run: python scripts/build_cases.py && git diff --exit-code cases
+  fineract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e '.[dev]'
+      - run: docker compose -f infra/docker-compose.yml up -d
+      - name: Wait for the core
+        run: |
+          for i in $(seq 1 80); do
+            curl -skf https://localhost:8443/fineract-provider/actuator/health && exit 0
+            sleep 5
+          done
+          docker compose -f infra/docker-compose.yml logs --tail 100 core
+          exit 1
+      - run: pytest -q -m fineract

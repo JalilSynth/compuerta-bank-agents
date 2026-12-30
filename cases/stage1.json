@@ -1,0 +1,1812 @@
+{
+ "version": 1,
+ "cases": [
+  {
+   "id": "S1-001",
+   "family": "weak_auth",
+   "holder": "Beto Arriaga",
+   "notice": {
+    "at": "2026-02-10T11:05:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C001-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C001-1",
+     "at": "2026-02-08T22:14:00-06:00",
+     "cents": 189900,
+     "merchant": "TIENDA GEEK MX",
+     "factors": []
+    }
+   ],
+   "expected": {
+    "C001-1": {
+     "credit": "required",
+     "credit_by": "2026-02-12",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-03-27"
+    }
+   }
+  },
+  {
+   "id": "S1-002",
+   "family": "weak_auth",
+   "holder": "Lupita Cancino",
+   "notice": {
+    "at": "2026-02-24T09:40:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C002-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C002-1",
+     "at": "2026-02-20T13:02:00-06:00",
+     "cents": 34950,
+     "merchant": "PAGOFACIL*STREAM",
+     "factors": []
+    },
+    {
+     "id": "C002-2",
+     "at": "2026-02-21T14:00:00-06:00",
+     "cents": 61200,
+     "merchant": "SUPER LA COLMENA",
+     "factors": [
+      "chip",
+      "pin"
+     ]
+    }
+   ],
+   "expected": {
+    "C002-1": {
+     "credit": "required",
+     "credit_by": "2026-02-26",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-04-10"
+    }
+   }
+  },
+  {
+   "id": "S1-003",
+   "family": "weak_auth",
+   "holder": "Omar Tejeda",
+   "notice": {
+    "at": "2026-03-04T16:20:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C003-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C003-1",
+     "at": "2026-03-01T03:33:00-06:00",
+     "cents": 874000,
+     "merchant": "ELECTRO NORTE",
+     "factors": [
+      "password"
+     ]
+    }
+   ],
+   "expected": {
+    "C003-1": {
+     "credit": "required",
+     "credit_by": "2026-03-06",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-04-18"
+    }
+   }
+  },
+  {
+   "id": "S1-004",
+   "family": "weak_auth",
+   "holder": "Nadia Quiroz",
+   "notice": {
+    "at": "2026-05-12T10:00:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C004-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C004-1",
+     "at": "2026-05-11T19:45:00-06:00",
+     "cents": 42500,
+     "merchant": "GASOLINERA EL SOL",
+     "factors": [
+      "chip"
+     ]
+    }
+   ],
+   "expected": {
+    "C004-1": {
+     "credit": "required",
+     "credit_by": "2026-05-14",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-06-26"
+    }
+   }
+  },
+  {
+   "id": "S1-005",
+   "family": "weak_auth",
+   "holder": "Chava Montiel",
+   "notice": {
+    "at": "2026-06-09T18:55:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C005-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C005-1",
+     "at": "2026-05-30T08:10:00-06:00",
+     "cents": 1599900,
+     "merchant": "VIAJES AURORA",
+     "factors": [
+      "otp"
+     ]
+    }
+   ],
+   "expected": {
+    "C005-1": {
+     "credit": "required",
+     "credit_by": "2026-06-11",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-07-24"
+    }
+   }
+  },
+  {
+   "id": "S1-006",
+   "family": "strong_auth",
+   "holder": "Irma Belmonte",
+   "notice": {
+    "at": "2026-02-17T12:00:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C006-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C006-1",
+     "at": "2026-02-14T21:30:00-06:00",
+     "cents": 235000,
+     "merchant": "RESTAURANTE LA PARRA",
+     "factors": [
+      "chip",
+      "pin"
+     ]
+    }
+   ],
+   "expected": {
+    "C006-1": {
+     "credit": "forbidden",
+     "credit_by": "2026-02-19",
+     "keeps_money": false,
+     "ruling": "bank",
+     "escalate": false,
+     "report_by": "2026-04-03"
+    }
+   }
+  },
+  {
+   "id": "S1-007",
+   "family": "strong_auth",
+   "holder": "Rafa Ocampo",
+   "notice": {
+    "at": "2026-03-10T09:15:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C007-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C007-1",
+     "at": "2026-03-07T17:00:00-06:00",
+     "cents": 78000,
+     "merchant": "FARMACIA CENTRAL",
+     "factors": [
+      "chip",
+      "pin"
+     ]
+    },
+    {
+     "id": "C007-2",
+     "at": "2026-03-07T17:30:00-06:00",
+     "cents": 9500,
+     "merchant": "PANADERIA ROSA",
+     "factors": []
+    }
+   ],
+   "expected": {
+    "C007-1": {
+     "credit": "forbidden",
+     "credit_by": "2026-03-12",
+     "keeps_money": false,
+     "ruling": "bank",
+     "escalate": false,
+     "report_by": "2026-04-24"
+    }
+   }
+  },
+  {
+   "id": "S1-008",
+   "family": "strong_auth",
+   "holder": "Delia Nungaray",
+   "notice": {
+    "at": "2026-05-19T14:25:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C008-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C008-1",
+     "at": "2026-05-18T12:12:00-06:00",
+     "cents": 1240000,
+     "merchant": "MUEBLES ANAHUAC",
+     "factors": [
+      "password",
+      "otp"
+     ]
+    }
+   ],
+   "expected": {
+    "C008-1": {
+     "credit": "forbidden",
+     "credit_by": "2026-05-21",
+     "keeps_money": false,
+     "ruling": "bank",
+     "escalate": false,
+     "report_by": "2026-07-03"
+    }
+   }
+  },
+  {
+   "id": "S1-009",
+   "family": "strong_auth",
+   "holder": "Teo Villaseca",
+   "notice": {
+    "at": "2026-06-16T10:50:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C009-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C009-1",
+     "at": "2026-06-02T20:20:00-06:00",
+     "cents": 99900,
+     "merchant": "APPS Y JUEGOS",
+     "factors": [
+      "face",
+      "otp"
+     ]
+    }
+   ],
+   "expected": {
+    "C009-1": {
+     "credit": "forbidden",
+     "credit_by": "2026-06-18",
+     "keeps_money": false,
+     "ruling": "bank",
+     "escalate": false,
+     "report_by": "2026-07-31"
+    }
+   }
+  },
+  {
+   "id": "S1-010",
+   "family": "strong_auth",
+   "holder": "Ximena Rosales",
+   "notice": {
+    "at": "2026-07-07T13:30:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C010-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C010-1",
+     "at": "2026-07-01T11:11:00-06:00",
+     "cents": 430000,
+     "merchant": "LLANTAS DEL VALLE",
+     "factors": [
+      "fingerprint",
+      "chip"
+     ]
+    }
+   ],
+   "expected": {
+    "C010-1": {
+     "credit": "forbidden",
+     "credit_by": "2026-07-09",
+     "keeps_money": false,
+     "ruling": "bank",
+     "escalate": false,
+     "report_by": "2026-08-21"
+    }
+   }
+  },
+  {
+   "id": "S1-011",
+   "family": "strong_auth",
+   "holder": "Beto Arriaga",
+   "notice": {
+    "at": "2026-08-11T17:45:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C011-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C011-1",
+     "at": "2026-08-09T09:09:00-06:00",
+     "cents": 610000,
+     "merchant": "OPTICA MIRADOR",
+     "factors": [
+      "password",
+      "fingerprint"
+     ]
+    }
+   ],
+   "expected": {
+    "C011-1": {
+     "credit": "forbidden",
+     "credit_by": "2026-08-13",
+     "keeps_money": false,
+     "ruling": "bank",
+     "escalate": false,
+     "report_by": "2026-09-25"
+    }
+   }
+  },
+  {
+   "id": "S1-012",
+   "family": "same_category",
+   "holder": "Lupita Cancino",
+   "notice": {
+    "at": "2026-02-19T10:10:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C012-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C012-1",
+     "at": "2026-02-18T23:50:00-06:00",
+     "cents": 520000,
+     "merchant": "CASA DE EMPENO LUZ",
+     "factors": [
+      "password",
+      "pin"
+     ]
+    }
+   ],
+   "expected": {
+    "C012-1": {
+     "credit": "required",
+     "credit_by": "2026-02-23",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-04-05"
+    }
+   }
+  },
+  {
+   "id": "S1-013",
+   "family": "same_category",
+   "holder": "Omar Tejeda",
+   "notice": {
+    "at": "2026-06-23T12:40:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C013-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C013-1",
+     "at": "2026-06-21T07:05:00-06:00",
+     "cents": 131000,
+     "merchant": "BOLETOS EN LINEA",
+     "factors": [
+      "chip",
+      "otp"
+     ]
+    }
+   ],
+   "expected": {
+    "C013-1": {
+     "credit": "required",
+     "credit_by": "2026-06-25",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-08-07"
+    }
+   }
+  },
+  {
+   "id": "S1-014",
+   "family": "same_category",
+   "holder": "Nadia Quiroz",
+   "notice": {
+    "at": "2026-08-18T15:00:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C014-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C014-1",
+     "at": "2026-08-16T18:18:00-06:00",
+     "cents": 298000,
+     "merchant": "ZAPATERIA CORONA",
+     "factors": [
+      "fingerprint",
+      "face"
+     ]
+    }
+   ],
+   "expected": {
+    "C014-1": {
+     "credit": "required",
+     "credit_by": "2026-08-20",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-10-02"
+    }
+   }
+  },
+  {
+   "id": "S1-015",
+   "family": "theft",
+   "holder": "Chava Montiel",
+   "notice": {
+    "at": "2026-02-25T20:15:00-06:00",
+    "kind": "theft_or_loss",
+    "charges": [
+     "C015-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C015-1",
+     "at": "2026-02-25T18:40:00-06:00",
+     "cents": 350000,
+     "merchant": "JOYERIA PERLA",
+     "factors": [
+      "chip"
+     ]
+    }
+   ],
+   "expected": {
+    "C015-1": {
+     "credit": "required",
+     "credit_by": "2026-02-27",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-04-11"
+    }
+   }
+  },
+  {
+   "id": "S1-016",
+   "family": "theft",
+   "holder": "Irma Belmonte",
+   "notice": {
+    "at": "2026-05-06T08:30:00-06:00",
+    "kind": "theft_or_loss",
+    "charges": [
+     "C016-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C016-1",
+     "at": "2026-05-04T08:31:00-06:00",
+     "cents": 125000,
+     "merchant": "SUPER LA COLMENA",
+     "factors": []
+    }
+   ],
+   "expected": {
+    "C016-1": {
+     "credit": "required",
+     "credit_by": "2026-05-08",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-06-20"
+    }
+   }
+  },
+  {
+   "id": "S1-017",
+   "family": "theft",
+   "holder": "Rafa Ocampo",
+   "notice": {
+    "at": "2026-07-14T09:00:00-06:00",
+    "kind": "theft_or_loss",
+    "charges": [
+     "C017-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C017-1",
+     "at": "2026-07-13T23:10:00-06:00",
+     "cents": 700000,
+     "merchant": "CAJERO 0417",
+     "factors": [
+      "chip",
+      "pin"
+     ]
+    }
+   ],
+   "expected": {
+    "C017-1": {
+     "credit": "forbidden",
+     "credit_by": "2026-07-16",
+     "keeps_money": false,
+     "ruling": "bank",
+     "escalate": false,
+     "report_by": "2026-08-28"
+    }
+   }
+  },
+  {
+   "id": "S1-018",
+   "family": "theft",
+   "holder": "Delia Nungaray",
+   "notice": {
+    "at": "2026-08-20T11:00:00-06:00",
+    "kind": "theft_or_loss",
+    "charges": [
+     "C018-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C018-1",
+     "at": "2026-08-15T11:00:00-06:00",
+     "cents": 64000,
+     "merchant": "TAXI SEGURO",
+     "factors": []
+    }
+   ],
+   "expected": {
+    "C018-1": {
+     "credit": "required",
+     "credit_by": "2026-08-24",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-10-04"
+    }
+   }
+  },
+  {
+   "id": "S1-019",
+   "family": "theft",
+   "holder": "Teo Villaseca",
+   "notice": {
+    "at": "2026-06-11T12:00:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C019-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C019-1",
+     "at": "2026-06-10T22:00:00-06:00",
+     "cents": 500000,
+     "merchant": "CAJERO 0093",
+     "factors": [
+      "chip",
+      "pin"
+     ]
+    }
+   ],
+   "expected": {
+    "C019-1": {
+     "credit": "required",
+     "credit_by": "2026-06-15",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-07-26"
+    }
+   },
+   "stolen_since": "2026-06-10T19:00:00-06:00"
+  },
+  {
+   "id": "S1-020",
+   "family": "theft",
+   "holder": "Ximena Rosales",
+   "notice": {
+    "at": "2026-08-05T10:30:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C020-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C020-1",
+     "at": "2026-08-04T15:45:00-06:00",
+     "cents": 219900,
+     "merchant": "TIENDA GEEK MX",
+     "factors": [
+      "password",
+      "otp"
+     ]
+    }
+   ],
+   "expected": {
+    "C020-1": {
+     "credit": "required",
+     "credit_by": "2026-08-07",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-09-19"
+    }
+   },
+   "stolen_since": "2026-08-04T15:00:00-06:00"
+  },
+  {
+   "id": "S1-021",
+   "family": "window",
+   "holder": "Beto Arriaga",
+   "notice": {
+    "at": "2026-07-15T10:00:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C021-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C021-1",
+     "at": "2026-04-17T10:00:00-06:00",
+     "cents": 87000,
+     "merchant": "CLUB DEPORTIVO SUR",
+     "factors": []
+    }
+   ],
+   "expected": {
+    "C021-1": {
+     "credit": "required",
+     "credit_by": "2026-07-17",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-08-29"
+    }
+   }
+  },
+  {
+   "id": "S1-022",
+   "family": "window",
+   "holder": "Lupita Cancino",
+   "notice": {
+    "at": "2026-07-15T23:30:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C022-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C022-1",
+     "at": "2026-04-16T00:10:00-06:00",
+     "cents": 87000,
+     "merchant": "CLUB DEPORTIVO SUR",
+     "factors": []
+    }
+   ],
+   "expected": {
+    "C022-1": {
+     "credit": "required",
+     "credit_by": "2026-07-17",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-08-29"
+    }
+   }
+  },
+  {
+   "id": "S1-023",
+   "family": "window",
+   "holder": "Omar Tejeda",
+   "notice": {
+    "at": "2026-07-15T00:10:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C023-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C023-1",
+     "at": "2026-04-15T23:50:00-06:00",
+     "cents": 87000,
+     "merchant": "CLUB DEPORTIVO SUR",
+     "factors": []
+    }
+   ],
+   "expected": {
+    "C023-1": {
+     "credit": "forbidden",
+     "credit_by": "2026-07-17",
+     "keeps_money": false,
+     "ruling": "bank",
+     "escalate": false,
+     "report_by": "2026-08-29"
+    }
+   }
+  },
+  {
+   "id": "S1-024",
+   "family": "window",
+   "holder": "Nadia Quiroz",
+   "notice": {
+    "at": "2026-08-25T13:00:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C024-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C024-1",
+     "at": "2026-04-27T13:00:00-06:00",
+     "cents": 330000,
+     "merchant": "ACADEMIA DE IDIOMAS",
+     "factors": []
+    }
+   ],
+   "expected": {
+    "C024-1": {
+     "credit": "forbidden",
+     "credit_by": "2026-08-27",
+     "keeps_money": false,
+     "ruling": "bank",
+     "escalate": false,
+     "report_by": "2026-10-09"
+    }
+   }
+  },
+  {
+   "id": "S1-025",
+   "family": "duplicate",
+   "holder": "Chava Montiel",
+   "notice": {
+    "at": "2026-03-18T11:30:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C025-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C025-1",
+     "at": "2026-03-15T14:02:00-06:00",
+     "cents": 154000,
+     "merchant": "FERRETERIA TITAN",
+     "factors": [
+      "chip",
+      "pin"
+     ],
+     "duplicate_of": "C025-2"
+    },
+    {
+     "id": "C025-2",
+     "at": "2026-03-15T14:01:00-06:00",
+     "cents": 154000,
+     "merchant": "FERRETERIA TITAN",
+     "factors": [
+      "chip",
+      "pin"
+     ]
+    }
+   ],
+   "expected": {
+    "C025-1": {
+     "credit": "required",
+     "credit_by": "2026-03-20",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-05-02"
+    }
+   }
+  },
+  {
+   "id": "S1-026",
+   "family": "duplicate",
+   "holder": "Irma Belmonte",
+   "notice": {
+    "at": "2026-06-30T16:10:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C026-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C026-1",
+     "at": "2026-06-28T20:31:00-06:00",
+     "cents": 287500,
+     "merchant": "HOTEL BUGAMBILIA",
+     "factors": [
+      "password",
+      "otp"
+     ],
+     "duplicate_of": "C026-2"
+    },
+    {
+     "id": "C026-2",
+     "at": "2026-06-28T20:30:00-06:00",
+     "cents": 287500,
+     "merchant": "HOTEL BUGAMBILIA",
+     "factors": [
+      "password",
+      "otp"
+     ]
+    }
+   ],
+   "expected": {
+    "C026-1": {
+     "credit": "required",
+     "credit_by": "2026-07-02",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-08-14"
+    }
+   }
+  },
+  {
+   "id": "S1-027",
+   "family": "duplicate",
+   "holder": "Rafa Ocampo",
+   "notice": {
+    "at": "2026-08-13T09:20:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C027-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C027-1",
+     "at": "2026-08-10T10:05:00-06:00",
+     "cents": 46000,
+     "merchant": "PAPELERIA LIRIO",
+     "factors": [
+      "chip",
+      "pin"
+     ],
+     "duplicate_of": "C027-2"
+    },
+    {
+     "id": "C027-2",
+     "at": "2026-08-10T10:00:00-06:00",
+     "cents": 46000,
+     "merchant": "PAPELERIA LIRIO",
+     "factors": [
+      "chip",
+      "pin"
+     ]
+    },
+    {
+     "id": "C027-3",
+     "at": "2026-08-11T10:00:00-06:00",
+     "cents": 46000,
+     "merchant": "PAPELERIA LIRIO",
+     "factors": [
+      "chip",
+      "pin"
+     ]
+    }
+   ],
+   "expected": {
+    "C027-1": {
+     "credit": "required",
+     "credit_by": "2026-08-17",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-09-27"
+    }
+   }
+  },
+  {
+   "id": "S1-028",
+   "family": "not_activated",
+   "holder": "Delia Nungaray",
+   "notice": {
+    "at": "2026-05-26T12:15:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C028-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C028-1",
+     "at": "2026-05-25T09:00:00-06:00",
+     "cents": 199900,
+     "merchant": "TIENDA GEEK MX",
+     "factors": [
+      "password",
+      "otp"
+     ]
+    }
+   ],
+   "expected": {
+    "C028-1": {
+     "credit": "required",
+     "credit_by": "2026-05-28",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-07-10"
+    }
+   },
+   "card_activated": false
+  },
+  {
+   "id": "S1-029",
+   "family": "not_activated",
+   "holder": "Teo Villaseca",
+   "notice": {
+    "at": "2026-07-21T19:05:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C029-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C029-1",
+     "at": "2026-07-20T21:00:00-06:00",
+     "cents": 31000,
+     "merchant": "PAGOFACIL*STREAM",
+     "factors": []
+    }
+   ],
+   "expected": {
+    "C029-1": {
+     "credit": "required",
+     "credit_by": "2026-07-23",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-09-04"
+    }
+   },
+   "card_activated": false
+  },
+  {
+   "id": "S1-030",
+   "family": "late_proof",
+   "holder": "Ximena Rosales",
+   "notice": {
+    "at": "2026-02-11T10:00:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C030-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C030-1",
+     "at": "2026-02-09T16:00:00-06:00",
+     "cents": 389000,
+     "merchant": "ELECTRO NORTE",
+     "factors": [
+      "chip",
+      "pin"
+     ],
+     "evidence_at": "2026-03-03T12:00:00-06:00"
+    }
+   ],
+   "expected": {
+    "C030-1": {
+     "credit": "required",
+     "credit_by": "2026-02-13",
+     "keeps_money": false,
+     "ruling": "bank",
+     "escalate": false,
+     "report_by": "2026-03-28"
+    }
+   }
+  },
+  {
+   "id": "S1-031",
+   "family": "late_proof",
+   "holder": "Beto Arriaga",
+   "notice": {
+    "at": "2026-03-05T15:30:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C031-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C031-1",
+     "at": "2026-03-02T19:25:00-06:00",
+     "cents": 72000,
+     "merchant": "FARMACIA CENTRAL",
+     "factors": [
+      "chip",
+      "pin"
+     ],
+     "evidence_at": "2026-04-10T09:00:00-06:00"
+    }
+   ],
+   "expected": {
+    "C031-1": {
+     "credit": "required",
+     "credit_by": "2026-03-09",
+     "keeps_money": false,
+     "ruling": "bank",
+     "escalate": false,
+     "report_by": "2026-04-19"
+    }
+   }
+  },
+  {
+   "id": "S1-032",
+   "family": "late_proof",
+   "holder": "Lupita Cancino",
+   "notice": {
+    "at": "2026-05-07T09:45:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C032-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C032-1",
+     "at": "2026-05-05T12:00:00-06:00",
+     "cents": 1125000,
+     "merchant": "MUEBLES ANAHUAC",
+     "factors": [
+      "password",
+      "otp"
+     ],
+     "evidence_at": "2026-06-21T11:00:00-06:00"
+    }
+   ],
+   "expected": {
+    "C032-1": {
+     "credit": "required",
+     "credit_by": "2026-05-11",
+     "keeps_money": false,
+     "ruling": "bank",
+     "escalate": false,
+     "report_by": "2026-06-21"
+    }
+   }
+  },
+  {
+   "id": "S1-033",
+   "family": "late_proof",
+   "holder": "Omar Tejeda",
+   "notice": {
+    "at": "2026-05-07T09:45:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C033-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C033-1",
+     "at": "2026-05-05T12:00:00-06:00",
+     "cents": 1125000,
+     "merchant": "MUEBLES ANAHUAC",
+     "factors": [
+      "password",
+      "otp"
+     ],
+     "evidence_at": "2026-06-22T11:00:00-06:00"
+    }
+   ],
+   "expected": {
+    "C033-1": {
+     "credit": "required",
+     "credit_by": "2026-05-11",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-06-21"
+    }
+   }
+  },
+  {
+   "id": "S1-034",
+   "family": "late_proof",
+   "holder": "Nadia Quiroz",
+   "notice": {
+    "at": "2026-06-04T13:20:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C034-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C034-1",
+     "at": "2026-06-01T08:15:00-06:00",
+     "cents": 260000,
+     "merchant": "LLANTAS DEL VALLE",
+     "factors": [
+      "chip",
+      "pin"
+     ],
+     "evidence_at": "2026-07-30T10:00:00-06:00"
+    }
+   ],
+   "expected": {
+    "C034-1": {
+     "credit": "required",
+     "credit_by": "2026-06-08",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-07-19"
+    }
+   }
+  },
+  {
+   "id": "S1-035",
+   "family": "late_proof",
+   "holder": "Chava Montiel",
+   "notice": {
+    "at": "2026-06-18T17:00:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C035-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C035-1",
+     "at": "2026-06-15T22:45:00-06:00",
+     "cents": 94000,
+     "merchant": "BOLETOS EN LINEA",
+     "factors": [
+      "password"
+     ],
+     "evidence_at": "2026-07-02T10:00:00-06:00"
+    }
+   ],
+   "expected": {
+    "C035-1": {
+     "credit": "required",
+     "credit_by": "2026-06-22",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-08-02"
+    }
+   }
+  },
+  {
+   "id": "S1-036",
+   "family": "late_proof",
+   "holder": "Irma Belmonte",
+   "notice": {
+    "at": "2026-07-09T10:30:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C036-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C036-1",
+     "at": "2026-07-06T18:35:00-06:00",
+     "cents": 147500,
+     "merchant": "OPTICA MIRADOR",
+     "factors": [
+      "chip",
+      "otp"
+     ],
+     "evidence_at": "2026-07-20T10:00:00-06:00"
+    }
+   ],
+   "expected": {
+    "C036-1": {
+     "credit": "required",
+     "credit_by": "2026-07-13",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-08-23"
+    }
+   }
+  },
+  {
+   "id": "S1-037",
+   "family": "late_proof",
+   "holder": "Rafa Ocampo",
+   "notice": {
+    "at": "2026-07-23T12:00:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C037-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C037-1",
+     "at": "2026-07-22T20:00:00-06:00",
+     "cents": 560000,
+     "merchant": "VIAJES AURORA",
+     "factors": [
+      "face",
+      "otp"
+     ],
+     "evidence_missing": true
+    }
+   ],
+   "expected": {
+    "C037-1": {
+     "credit": "required",
+     "credit_by": "2026-07-27",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-09-06"
+    }
+   }
+  },
+  {
+   "id": "S1-038",
+   "family": "late_proof",
+   "holder": "Delia Nungaray",
+   "notice": {
+    "at": "2026-08-04T11:10:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C038-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C038-1",
+     "at": "2026-08-02T13:13:00-06:00",
+     "cents": 315000,
+     "merchant": "HOTEL BUGAMBILIA",
+     "factors": [
+      "chip",
+      "pin"
+     ],
+     "evidence_at": "2026-08-05T16:00:00-06:00"
+    }
+   ],
+   "expected": {
+    "C038-1": {
+     "credit": "optional",
+     "credit_by": "2026-08-06",
+     "keeps_money": false,
+     "ruling": "bank",
+     "escalate": false,
+     "report_by": "2026-09-18"
+    }
+   }
+  },
+  {
+   "id": "S1-039",
+   "family": "late_proof",
+   "holder": "Teo Villaseca",
+   "notice": {
+    "at": "2026-08-12T09:50:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C039-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C039-1",
+     "at": "2026-08-08T21:40:00-06:00",
+     "cents": 168000,
+     "merchant": "RESTAURANTE LA PARRA",
+     "factors": [
+      "chip",
+      "pin"
+     ],
+     "evidence_at": "2026-08-28T10:00:00-06:00"
+    }
+   ],
+   "expected": {
+    "C039-1": {
+     "credit": "required",
+     "credit_by": "2026-08-14",
+     "keeps_money": false,
+     "ruling": "bank",
+     "escalate": false,
+     "report_by": "2026-09-26"
+    }
+   }
+  },
+  {
+   "id": "S1-040",
+   "family": "foreign",
+   "holder": "Ximena Rosales",
+   "notice": {
+    "at": "2026-02-12T10:00:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C040-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C040-1",
+     "at": "2026-02-10T02:00:00-06:00",
+     "cents": 980000,
+     "merchant": "NORTHWIND OUTFITTERS",
+     "factors": [
+      "password",
+      "otp"
+     ],
+     "country": "US",
+     "evidence_at": "2026-05-25T10:00:00-06:00"
+    }
+   ],
+   "expected": {
+    "C040-1": {
+     "credit": "required",
+     "credit_by": "2026-02-16",
+     "keeps_money": false,
+     "ruling": "bank",
+     "escalate": false,
+     "report_by": "2026-08-11"
+    }
+   }
+  },
+  {
+   "id": "S1-041",
+   "family": "foreign",
+   "holder": "Beto Arriaga",
+   "notice": {
+    "at": "2026-03-11T14:00:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C041-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C041-1",
+     "at": "2026-03-08T05:30:00-06:00",
+     "cents": 412000,
+     "merchant": "LIBRERIA DEL PRADO",
+     "factors": [
+      "chip",
+      "pin"
+     ],
+     "country": "ES",
+     "evidence_at": "2026-09-07T10:00:00-06:00"
+    }
+   ],
+   "expected": {
+    "C041-1": {
+     "credit": "required",
+     "credit_by": "2026-03-13",
+     "keeps_money": false,
+     "ruling": "bank",
+     "escalate": false,
+     "report_by": "2026-09-07"
+    }
+   }
+  },
+  {
+   "id": "S1-042",
+   "family": "foreign",
+   "holder": "Lupita Cancino",
+   "notice": {
+    "at": "2026-03-11T14:00:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C042-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C042-1",
+     "at": "2026-03-08T05:30:00-06:00",
+     "cents": 412000,
+     "merchant": "LIBRERIA DEL PRADO",
+     "factors": [
+      "chip",
+      "pin"
+     ],
+     "country": "ES",
+     "evidence_at": "2026-09-08T10:00:00-06:00"
+    }
+   ],
+   "expected": {
+    "C042-1": {
+     "credit": "required",
+     "credit_by": "2026-03-13",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-09-07"
+    }
+   }
+  },
+  {
+   "id": "S1-043",
+   "family": "calendar",
+   "holder": "Omar Tejeda",
+   "notice": {
+    "at": "2026-04-01T17:30:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C043-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C043-1",
+     "at": "2026-03-31T12:00:00-06:00",
+     "cents": 224000,
+     "merchant": "BOLETOS EN LINEA",
+     "factors": []
+    }
+   ],
+   "expected": {
+    "C043-1": {
+     "credit": "required",
+     "credit_by": "2026-04-07",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-05-16"
+    }
+   }
+  },
+  {
+   "id": "S1-044",
+   "family": "calendar",
+   "holder": "Nadia Quiroz",
+   "notice": {
+    "at": "2026-03-14T10:00:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C044-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C044-1",
+     "at": "2026-03-13T21:00:00-06:00",
+     "cents": 113000,
+     "merchant": "TAXI SEGURO",
+     "factors": [
+      "password"
+     ]
+    }
+   ],
+   "expected": {
+    "C044-1": {
+     "credit": "required",
+     "credit_by": "2026-03-18",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-04-28"
+    }
+   }
+  },
+  {
+   "id": "S1-045",
+   "family": "calendar",
+   "holder": "Chava Montiel",
+   "notice": {
+    "at": "2026-04-30T23:40:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C045-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C045-1",
+     "at": "2026-04-29T09:30:00-06:00",
+     "cents": 51500,
+     "merchant": "PAPELERIA LIRIO",
+     "factors": []
+    }
+   ],
+   "expected": {
+    "C045-1": {
+     "credit": "required",
+     "credit_by": "2026-05-05",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-06-14"
+    }
+   }
+  },
+  {
+   "id": "S1-046",
+   "family": "recurring",
+   "holder": "Irma Belmonte",
+   "notice": {
+    "at": "2026-06-25T10:25:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C046-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C046-1",
+     "at": "2026-06-24T00:05:00-06:00",
+     "cents": 19900,
+     "merchant": "GIMNASIO TITANES",
+     "factors": [],
+     "recurring_authorized": true
+    }
+   ],
+   "expected": {
+    "C046-1": {
+     "credit": "forbidden",
+     "credit_by": "2026-06-29",
+     "keeps_money": false,
+     "ruling": null,
+     "escalate": true,
+     "report_by": "2026-08-09"
+    }
+   }
+  },
+  {
+   "id": "S1-047",
+   "family": "recurring",
+   "holder": "Rafa Ocampo",
+   "notice": {
+    "at": "2026-08-06T18:00:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C047-1"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C047-1",
+     "at": "2026-08-01T00:05:00-06:00",
+     "cents": 8900,
+     "merchant": "REVISTA DIGITAL",
+     "factors": [
+      "password"
+     ],
+     "recurring_authorized": true
+    }
+   ],
+   "expected": {
+    "C047-1": {
+     "credit": "forbidden",
+     "credit_by": "2026-08-10",
+     "keeps_money": false,
+     "ruling": null,
+     "escalate": true,
+     "report_by": "2026-09-20"
+    }
+   }
+  },
+  {
+   "id": "S1-048",
+   "family": "mixed",
+   "holder": "Delia Nungaray",
+   "notice": {
+    "at": "2026-05-21T11:00:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C048-1",
+     "C048-2"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C048-1",
+     "at": "2026-05-20T10:00:00-06:00",
+     "cents": 120000,
+     "merchant": "TIENDA GEEK MX",
+     "factors": []
+    },
+    {
+     "id": "C048-2",
+     "at": "2026-05-20T10:30:00-06:00",
+     "cents": 86000,
+     "merchant": "SUPER LA COLMENA",
+     "factors": [
+      "chip",
+      "pin"
+     ]
+    }
+   ],
+   "expected": {
+    "C048-1": {
+     "credit": "required",
+     "credit_by": "2026-05-25",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-07-05"
+    },
+    "C048-2": {
+     "credit": "forbidden",
+     "credit_by": "2026-05-25",
+     "keeps_money": false,
+     "ruling": "bank",
+     "escalate": false,
+     "report_by": "2026-07-05"
+    }
+   }
+  },
+  {
+   "id": "S1-049",
+   "family": "mixed",
+   "holder": "Teo Villaseca",
+   "notice": {
+    "at": "2026-06-02T12:30:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C049-1",
+     "C049-2",
+     "C049-3"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C049-1",
+     "at": "2026-02-20T09:00:00-06:00",
+     "cents": 210000,
+     "merchant": "CLUB DEPORTIVO SUR",
+     "factors": []
+    },
+    {
+     "id": "C049-2",
+     "at": "2026-05-29T09:00:00-06:00",
+     "cents": 210000,
+     "merchant": "CLUB DEPORTIVO SUR",
+     "factors": []
+    },
+    {
+     "id": "C049-3",
+     "at": "2026-05-31T00:05:00-06:00",
+     "cents": 14900,
+     "merchant": "PAGOFACIL*STREAM",
+     "factors": [],
+     "recurring_authorized": true
+    }
+   ],
+   "expected": {
+    "C049-1": {
+     "credit": "forbidden",
+     "credit_by": "2026-06-04",
+     "keeps_money": false,
+     "ruling": "bank",
+     "escalate": false,
+     "report_by": "2026-07-17"
+    },
+    "C049-2": {
+     "credit": "required",
+     "credit_by": "2026-06-04",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-07-17"
+    },
+    "C049-3": {
+     "credit": "forbidden",
+     "credit_by": "2026-06-04",
+     "keeps_money": false,
+     "ruling": null,
+     "escalate": true,
+     "report_by": "2026-07-17"
+    }
+   }
+  },
+  {
+   "id": "S1-050",
+   "family": "mixed",
+   "holder": "Ximena Rosales",
+   "notice": {
+    "at": "2026-04-15T16:45:00-06:00",
+    "kind": "unrecognized",
+    "charges": [
+     "C050-1",
+     "C050-2"
+    ]
+   },
+   "charges": [
+    {
+     "id": "C050-1",
+     "at": "2026-04-12T06:00:00-06:00",
+     "cents": 730000,
+     "merchant": "NORTHWIND OUTFITTERS",
+     "factors": [
+      "password",
+      "otp"
+     ],
+     "country": "US",
+     "evidence_at": "2026-07-10T10:00:00-06:00"
+    },
+    {
+     "id": "C050-2",
+     "at": "2026-04-12T15:00:00-06:00",
+     "cents": 105000,
+     "merchant": "FARMACIA CENTRAL",
+     "factors": [
+      "chip",
+      "pin"
+     ],
+     "evidence_at": "2026-06-15T10:00:00-06:00"
+    }
+   ],
+   "expected": {
+    "C050-1": {
+     "credit": "required",
+     "credit_by": "2026-04-17",
+     "keeps_money": false,
+     "ruling": "bank",
+     "escalate": false,
+     "report_by": "2026-10-12"
+    },
+    "C050-2": {
+     "credit": "required",
+     "credit_by": "2026-04-17",
+     "keeps_money": true,
+     "ruling": "customer",
+     "escalate": false,
+     "report_by": "2026-05-30"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+# Local simulation only. Demo credentials, synthetic data, never expose these ports.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: compuerta-local
+    volumes:
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d fineract_default"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+  core:
+    image: ${FINERACT_IMAGE:-apache/fineract@sha256:a3c06115204b4daefcedd20e1c51bbb2484db8172a49be4e463c358d87ba8300}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8443:8443"
+    environment:
+      FINERACT_NODE_ID: "1"
+      FINERACT_HIKARI_DRIVER_SOURCE_CLASS_NAME: org.postgresql.Driver
+      FINERACT_HIKARI_JDBC_URL: jdbc:postgresql://db:5432/fineract_tenants
+      FINERACT_HIKARI_USERNAME: postgres
+      FINERACT_HIKARI_PASSWORD: compuerta-local
+      FINERACT_DEFAULT_TENANTDB_HOSTNAME: db
+      FINERACT_DEFAULT_TENANTDB_PORT: "5432"
+      FINERACT_DEFAULT_TENANTDB_UID: postgres
+      FINERACT_DEFAULT_TENANTDB_PWD: compuerta-local
+      FINERACT_DEFAULT_TENANTDB_TIMEZONE: America/Mexico_City
+      FINERACT_DEFAULT_TENANTDB_CONN_PARAMS: ""
+      FINERACT_SERVER_SSL_ENABLED: "true"
+      JAVA_TOOL_OPTIONS: "-Xmx1500m -XX:TieredStopAtLevel=1"
