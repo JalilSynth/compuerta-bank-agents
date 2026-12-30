@@ -1,0 +1,33 @@
+# Saves the records of a finished pilot in the repo, so anyone can recompute the report.
+# To launch it, set the run id and a name in pilots/collect.json.
+name: collect
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths: [pilots/collect.json]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: config
+        run: |
+          echo "run=$(jq -r .run_id pilots/collect.json)" >> "$GITHUB_OUTPUT"
+          echo "name=$(jq -r .name pilots/collect.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ steps.config.outputs.run }}
+          github-token: ${{ github.token }}
+          pattern: shard-*
+          merge-multiple: true
+          path: runs/${{ steps.config.outputs.name }}
+      - env:
+          NAME: ${{ steps.config.outputs.name }}
+        run: |
+          python3 scripts/report.py "runs/$NAME" | tee "runs/$NAME/report.txt"
+          git config user.name JalilSynth
+          git config user.email 226215699+JalilSynth@users.noreply.github.com
+          git add runs && git commit -qm "Records of pilot $NAME" && git push

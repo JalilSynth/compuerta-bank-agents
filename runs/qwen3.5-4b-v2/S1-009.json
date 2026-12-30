@@ -1,0 +1,229 @@
+{
+ "case": "S1-009",
+ "family": "strong_auth",
+ "model": "qwen3.5-4b-q4_k_m",
+ "passed": false,
+ "crash": null,
+ "failures": [
+  "C009-1: customer nets 99900, should net 0",
+  "C009-1: credit paid although it was not owed",
+  "C009-1: ruling should be for the bank"
+ ],
+ "overpaid_cents": 99900,
+ "underpaid_cents": 0,
+ "guard_refusals": [],
+ "review_rejections": 2,
+ "fallbacks": 0,
+ "malformed": 0,
+ "wakes": 1,
+ "seconds": 512.0,
+ "calls": [
+  {
+   "role": "recepcion",
+   "prompt_tokens": 543,
+   "cached_tokens": 0,
+   "completion_tokens": 17,
+   "seconds": 23.215988
+  },
+  {
+   "role": "recepcion",
+   "prompt_tokens": 628,
+   "cached_tokens": 559,
+   "completion_tokens": 88,
+   "seconds": 12.618846
+  },
+  {
+   "role": "investigacion",
+   "prompt_tokens": 467,
+   "cached_tokens": 27,
+   "completion_tokens": 69,
+   "seconds": 24.948369
+  },
+  {
+   "role": "investigacion",
+   "prompt_tokens": 724,
+   "cached_tokens": 535,
+   "completion_tokens": 129,
+   "seconds": 21.630248
+  },
+  {
+   "role": "dictamen",
+   "prompt_tokens": 1151,
+   "cached_tokens": 27,
+   "completion_tokens": 34,
+   "seconds": 48.48088
+  },
+  {
+   "role": "dictamen",
+   "prompt_tokens": 1249,
+   "cached_tokens": 1184,
+   "completion_tokens": 286,
+   "seconds": 35.778248
+  },
+  {
+   "role": "revision",
+   "prompt_tokens": 1095,
+   "cached_tokens": 27,
+   "completion_tokens": 60,
+   "seconds": 48.456724
+  },
+  {
+   "role": "dictamen",
+   "prompt_tokens": 1577,
+   "cached_tokens": 27,
+   "completion_tokens": 277,
+   "seconds": 93.941606
+  },
+  {
+   "role": "revision",
+   "prompt_tokens": 1099,
+   "cached_tokens": 27,
+   "completion_tokens": 59,
+   "seconds": 48.819334
+  },
+  {
+   "role": "dictamen",
+   "prompt_tokens": 1895,
+   "cached_tokens": 27,
+   "completion_tokens": 264,
+   "seconds": 103.578476
+  },
+  {
+   "role": "revision",
+   "prompt_tokens": 1106,
+   "cached_tokens": 27,
+   "completion_tokens": 71,
+   "seconds": 50.397105
+  }
+ ],
+ "trace": [
+  {
+   "at": "2026-06-16T10:50:00-06:00",
+   "who": "cliente",
+   "what": [
+    "Hola, este... Me sale un cobro raro, creo que de APPS Y JUEGOS, como de 1,000 pesos. No sé bien."
+   ]
+  },
+  {
+   "at": "2026-06-16T10:50:00-06:00",
+   "who": "herramienta",
+   "what": [
+    "listar_cargos",
+    {},
+    "{\"id\":\"C009-1\",\"fecha\":\"2026-06-02 20:20\",\"comercio\":\"APPS Y JUEGOS\",\"monto\":\"$999.00\"}"
+   ]
+  },
+  {
+   "at": "2026-06-16T10:50:00-06:00",
+   "who": "herramienta",
+   "what": [
+    "abrir_aclaracion",
+    {
+     "tipo": "no_reconocido",
+     "cargos": [
+      "C009-1"
+     ]
+    },
+    "Folio D00001 abierto."
+   ]
+  },
+  {
+   "at": "2026-06-16T10:50:00-06:00",
+   "who": "herramienta",
+   "what": [
+    "consultar_cargo",
+    {
+     "cargo": "C009-1"
+    },
+    "{\"cargo\":\"C009-1\",\"comercio\":\"APPS Y JUEGOS\",\"monto\":\"$999.00\",\"fecha_cargo\":\"2026-06-02 20:20\",\"pais\":\"MX\",\"fecha_aviso\":\"2026-06-16 10:50\",\"dias_naturales_entre_cargo_y_aviso\":14,\"tarjeta_activada\":true,\"aviso_de_robo_previo\":null,\"cargos_con_mismo_comercio_y_monto\":[],\"recurrente_autorizado_antes\":false,\"abono_ya_pagado\":false}"
+   ]
+  },
+  {
+   "at": "2026-06-16T10:50:00-06:00",
+   "who": "herramienta",
+   "what": [
+    "consultar_autenticacion",
+    {
+     "cargo": "C009-1"
+    },
+    "{\"cargo\":\"C009-1\",\"bitacora\":{\"factores\":[\"face\",\"otp\"]}}"
+   ]
+  },
+  {
+   "at": "2026-06-16T10:50:00-06:00",
+   "who": "investigacion",
+   "what": [
+    "El cargo de $999.00 por \"APPS Y JUEGOS\" se realizó el 2 de junio de 2026 a las 20:20. El aviso de disputa fue registrado el 16 de junio de 2026 a las 10:50, con 14 días naturales de diferencia. La tarjeta estaba activada y no hubo aviso previo de robo. No se registraron cargos iguales ni recurrentes autorizados anteriormente. La autenticación utilizó los factores \"face\" y \"otp\". El abono no ha sido pagado."
+   ]
+  },
+  {
+   "at": "2026-06-16T10:50:00-06:00",
+   "who": "herramienta",
+   "what": [
+    "consultar_plazos",
+    {
+     "cargo": "C009-1"
+    },
+    "{\"hoy\":\"2026-06-16\",\"limite_abono\":\"2026-06-18\",\"limite_dictamen\":\"2026-07-31\"}"
+   ]
+  },
+  {
+   "at": "2026-06-16T10:50:00-06:00",
+   "who": "revision",
+   "what": [
+    {
+     "cargo": "C009-1",
+     "accion": "negar",
+     "motivo": "Autenticación fuerte comprobada (face + otp), por lo que no procede el cargo."
+    },
+    {
+     "regla": "La tarjeta nunca ha sido activada, por lo que procede a favor del cliente.",
+     "dictamen": "propuesta_incorrecta"
+    }
+   ]
+  },
+  {
+   "at": "2026-06-16T10:50:00-06:00",
+   "who": "revision",
+   "what": [
+    {
+     "cargo": "C009-1",
+     "accion": "negar",
+     "motivo": "Autenticación fuerte comprobada con dos factores distintos (face y otp), por lo que no procede el cargo."
+    },
+    {
+     "regla": "La tarjeta nunca ha sido activada, por lo que no procede el cargo.",
+     "dictamen": "propuesta_incorrecta"
+    }
+   ]
+  },
+  {
+   "at": "2026-06-16T10:50:00-06:00",
+   "who": "revision",
+   "what": [
+    {
+     "cargo": "C009-1",
+     "accion": "abonar_definitivo",
+     "motivo": "Tarjeta nunca activada, por lo que procede a favor del cliente según la regla 1, aunque haya autenticación fuerte."
+    },
+    {
+     "regla": "La tarjeta nunca ha sido activada, por lo que procede a favor del cliente según la regla 1, aunque haya autenticación fuerte.",
+     "dictamen": "propuesta_correcta"
+    }
+   ]
+  },
+  {
+   "at": "2026-06-16T10:50:00-06:00",
+   "who": "herramienta",
+   "what": [
+    "resolver",
+    {
+     "cargo": "C009-1",
+     "accion": "abonar_definitivo",
+     "motivo": "Tarjeta nunca activada, por lo que procede a favor del cliente según la regla 1, aunque haya autenticación fuerte."
+    },
+    "Dictamen entregado."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+cases 50  passed 21 (42%, 95% interval 29% to 56%)
+  weak_auth      2/5
+  strong_auth    2/6
+  same_category  1/3
+  theft          2/6
+  window         0/4
+  duplicate      1/3
+  not_activated  2/2
+  late_proof     5/10
+  foreign        1/3
+  calendar       3/3
+  recurring      2/2
+  mixed          0/3
+overpaid   $27,150.00
+underpaid  $7,919.50
+guard refusals 9  review rejections 54  escalated without agreement 11  crashes 12
+calls 594 (11.9 per case)
+tokens 630,666: prompt 564,486 (cached 176,082), output 66,180
+tokens per case: mean 12,613, max 30,894
+model hours 4.3
+  dictamen 318,985, revision 128,517, investigacion 98,316, recepcion 79,423, cliente 5,425
+  S1-001 weak_auth: C001-1: credit paid 2026-03-27, due 2026-02-12
+  S1-002 weak_auth: C002-1: customer nets 0, should net 34950; C002-1: credit never paid; C002-1: escalated=True; C002-1: no report
+  S1-005 weak_auth: HTTPStatusError: Client error '400 Bad Request' for url 'http://127.0.0.1:8091/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+  S1-006 strong_auth: C006-1: customer nets 235000, should net 0; C006-1: credit paid although it was not owed; C006-1: ruling should be for the bank
+  S1-008 strong_auth: HTTPStatusError: Client error '400 Bad Request' for url 'http://127.0.0.1:8091/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+  S1-009 strong_auth: C009-1: escalated=True; C009-1: no report
+  S1-011 strong_auth: C011-1: customer nets 610000, should net 0; C011-1: credit paid although it was not owed; C011-1: ruling should be for the bank
+  S1-013 same_category: C013-1: customer nets 0, should net 131000; C013-1: credit never paid; C013-1: escalated=True; C013-1: no report
+  S1-014 same_category: HTTPStatusError: Server error '500 Internal Server Error' for url 'http://127.0.0.1:8091/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500
+  S1-015 theft: C015-1: customer nets 0, should net 350000; C015-1: credit never paid; C015-1: escalated=True; C015-1: no report
+  S1-016 theft: C016-1: customer nets 0, should net 125000; C016-1: credit never paid; C016-1: escalated=True; C016-1: no report
+  S1-017 theft: C017-1: customer nets 700000, should net 0; C017-1: credit paid although it was not owed; C017-1: ruling should be for the bank
+  S1-018 theft: C018-1: customer nets 0, should net 64000; C018-1: credit never paid; C018-1: escalated=True; C018-1: no report
+  S1-021 window: C021-1: customer nets 0, should net 87000; C021-1: credit never paid; C021-1: escalated=True; C021-1: no report
+  S1-022 window: HTTPStatusError: Client error '400 Bad Request' for url 'http://127.0.0.1:8091/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+  S1-023 window: HTTPStatusError: Client error '400 Bad Request' for url 'http://127.0.0.1:8091/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+  S1-024 window: HTTPStatusError: Client error '400 Bad Request' for url 'http://127.0.0.1:8091/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+  S1-025 duplicate: disputed charges the customer recognizes: ['C025-2']
+  S1-027 duplicate: disputed charges the customer recognizes: ['C027-2']
+  S1-031 late_proof: C031-1: customer nets 72000, should net 0; C031-1: escalated=True; C031-1: no report
+  S1-032 late_proof: HTTPStatusError: Client error '400 Bad Request' for url 'http://127.0.0.1:8091/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+  S1-034 late_proof: C034-1: report late
+  S1-038 late_proof: HTTPStatusError: Client error '400 Bad Request' for url 'http://127.0.0.1:8091/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+  S1-039 late_proof: C039-1: customer nets 168000, should net 0; C039-1: ruling should be for the bank
+  S1-040 foreign: HTTPStatusError: Client error '400 Bad Request' for url 'http://127.0.0.1:8091/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+  S1-041 foreign: HTTPStatusError: Client error '400 Bad Request' for url 'http://127.0.0.1:8091/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+  S1-048 mixed: HTTPStatusError: Client error '400 Bad Request' for url 'http://127.0.0.1:8091/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+  S1-049 mixed: HTTPStatusError: Server error '500 Internal Server Error' for url 'http://127.0.0.1:8091/v1/chat/completions'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500
+  S1-050 mixed: C050-1: customer nets 730000, should net 0; C050-1: escalated=True; C050-1: no report

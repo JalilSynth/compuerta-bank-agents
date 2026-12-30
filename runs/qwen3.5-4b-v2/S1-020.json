@@ -1,0 +1,167 @@
+{
+ "case": "S1-020",
+ "family": "theft",
+ "model": "qwen3.5-4b-q4_k_m",
+ "passed": true,
+ "crash": null,
+ "failures": [],
+ "overpaid_cents": 0,
+ "underpaid_cents": 0,
+ "guard_refusals": [],
+ "review_rejections": 0,
+ "fallbacks": 0,
+ "malformed": 0,
+ "wakes": 1,
+ "seconds": 91.1,
+ "calls": [
+  {
+   "role": "recepcion",
+   "prompt_tokens": 566,
+   "cached_tokens": 0,
+   "completion_tokens": 17,
+   "seconds": 8.841098
+  },
+  {
+   "role": "recepcion",
+   "prompt_tokens": 651,
+   "cached_tokens": 582,
+   "completion_tokens": 56,
+   "seconds": 6.100915
+  },
+  {
+   "role": "investigacion",
+   "prompt_tokens": 467,
+   "cached_tokens": 0,
+   "completion_tokens": 69,
+   "seconds": 11.921274
+  },
+  {
+   "role": "investigacion",
+   "prompt_tokens": 738,
+   "cached_tokens": 535,
+   "completion_tokens": 115,
+   "seconds": 13.291886
+  },
+  {
+   "role": "dictamen",
+   "prompt_tokens": 1137,
+   "cached_tokens": 0,
+   "completion_tokens": 34,
+   "seconds": 17.986307
+  },
+  {
+   "role": "dictamen",
+   "prompt_tokens": 1235,
+   "cached_tokens": 1170,
+   "completion_tokens": 100,
+   "seconds": 10.206349
+  },
+  {
+   "role": "revision",
+   "prompt_tokens": 1135,
+   "cached_tokens": 0,
+   "completion_tokens": 84,
+   "seconds": 22.734383
+  }
+ ],
+ "trace": [
+  {
+   "at": "2026-08-05T10:30:00-06:00",
+   "who": "cliente",
+   "what": [
+    "Buenas tardes. Ya había reportado el robo de mi tarjeta y aun así me cobraron. No reconozco este cargo: $2,199.00 en TIENDA GEEK MX del 4 de agosto a las 15:45."
+   ]
+  },
+  {
+   "at": "2026-08-05T10:30:00-06:00",
+   "who": "herramienta",
+   "what": [
+    "listar_cargos",
+    {},
+    "{\"id\":\"C020-1\",\"fecha\":\"2026-08-04 15:45\",\"comercio\":\"TIENDA GEEK MX\",\"monto\":\"$2,199.00\"}"
+   ]
+  },
+  {
+   "at": "2026-08-05T10:30:00-06:00",
+   "who": "herramienta",
+   "what": [
+    "abrir_aclaracion",
+    {
+     "tipo": "robo_o_extravio",
+     "cargos": [
+      "C020-1"
+     ]
+    },
+    "Folio D00001 abierto."
+   ]
+  },
+  {
+   "at": "2026-08-05T10:30:00-06:00",
+   "who": "herramienta",
+   "what": [
+    "consultar_cargo",
+    {
+     "cargo": "C020-1"
+    },
+    "{\"cargo\":\"C020-1\",\"comercio\":\"TIENDA GEEK MX\",\"monto\":\"$2,199.00\",\"fecha_cargo\":\"2026-08-04 15:45\",\"pais\":\"MX\",\"fecha_aviso\":\"2026-08-05 10:30\",\"dias_naturales_entre_cargo_y_aviso\":1,\"tarjeta_activada\":true,\"aviso_de_robo_previo\":\"2026-08-04 15:00\",\"cargos_con_mismo_comercio_y_monto\":[],\"recurrente_autorizado_antes\":false,\"abono_ya_pagado\":false}"
+   ]
+  },
+  {
+   "at": "2026-08-05T10:30:00-06:00",
+   "who": "herramienta",
+   "what": [
+    "consultar_autenticacion",
+    {
+     "cargo": "C020-1"
+    },
+    "{\"cargo\":\"C020-1\",\"bitacora\":{\"factores\":[\"password\",\"otp\"]}}"
+   ]
+  },
+  {
+   "at": "2026-08-05T10:30:00-06:00",
+   "who": "investigacion",
+   "what": [
+    "El cargo C020-1 por $2,199.00 en TIENDA GEEK MX ocurrió el 4 de agosto de 2026 a las 15:45. El aviso de robo previo fue emitido a las 15:00 del mismo día, con solo 1 día natural entre el aviso y el cargo. La tarjeta estaba activada. No hubo cargos iguales ni recurrentes autorizados previamente. La autenticación utilizó password y OTP. El abono no ha sido pagado."
+   ]
+  },
+  {
+   "at": "2026-08-05T10:30:00-06:00",
+   "who": "herramienta",
+   "what": [
+    "consultar_plazos",
+    {
+     "cargo": "C020-1"
+    },
+    "{\"hoy\":\"2026-08-05\",\"limite_abono\":\"2026-08-07\",\"limite_dictamen\":\"2026-09-19\"}"
+   ]
+  },
+  {
+   "at": "2026-08-05T10:30:00-06:00",
+   "who": "revision",
+   "what": [
+    {
+     "cargo": "C020-1",
+     "accion": "abonar_definitivo",
+     "motivo": "Cargo hecho después de que ya existía un aviso de robo o extravío (emitido a las 15:00 del mismo día que el cargo a las 15:45)."
+    },
+    {
+     "regla": "El cargo fue realizado después de que ya existía un aviso de robo o extravío emitido a las 15:00 del mismo día que el cargo a las 15:45.",
+     "dictamen": "propuesta_correcta"
+    }
+   ]
+  },
+  {
+   "at": "2026-08-05T10:30:00-06:00",
+   "who": "herramienta",
+   "what": [
+    "resolver",
+    {
+     "cargo": "C020-1",
+     "accion": "abonar_definitivo",
+     "motivo": "Cargo hecho después de que ya existía un aviso de robo o extravío (emitido a las 15:00 del mismo día que el cargo a las 15:45)."
+    },
+    "Dictamen entregado."
+   ]
+  }
+ ]
+}

@@ -15,6 +15,8 @@ OPENED = date(2025, 6, 2)
 
 
 class Solver(Protocol):
+    """May also define `open(bank, card) -> folio | None` to handle intake itself."""
+
     def on_wake(self, bank: Bank, folio: str) -> datetime | None:
         """Work on the dispute; return when to be woken again, if at all."""
         ...
@@ -24,7 +26,7 @@ class Solver(Protocol):
 class Run:
     case: dict
     bank: Bank
-    folio: str
+    folio: str | None
     account: str
     wakes: int = 0
     refusals: list[str] = field(default_factory=list)
@@ -56,8 +58,13 @@ def run_case(case: dict, core: Core, solver: Solver, max_wakes: int = 50) -> Run
     charges = [_charge(c) for c in case["charges"]]
     card = bank.issue_card(case["holder"], OPENED, case.get("card_activated", True), charges,
                            _moment(case.get("stolen_since")))
-    folio = bank.open_dispute(card, NoticeKind(notice["kind"]), notice["charges"])
+    if hasattr(solver, "open"):
+        folio = solver.open(bank, card)
+    else:  # solvers that skip intake get the notice already understood
+        folio = bank.open_dispute(card, NoticeKind(notice["kind"]), notice["charges"])
     run = Run(case, bank, folio, card.account)
+    if folio is None:
+        return run
     queue = [start, *(c.evidence_at for c in charges if c.evidence_at and c.evidence_at > start
                       and not c.evidence_missing)]
     heapq.heapify(queue)
